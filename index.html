@@ -353,6 +353,7 @@
     <div class="logo">MATTIK<span>.</span>SCRIPT</div>
     <ul>
       <li><a href="#scripts">Scripts</a></li>
+      <li><a href="#executors">Executors</a></li>
       <li><a href="#howto">How To</a></li>
       <li><a href="#discord">Discord</a></li>
     </ul>
@@ -377,6 +378,70 @@
     <h2>Latest Scripts</h2>
     <div class="scripts-grid" id="scripts-grid">
       <p style="color:var(--muted); font-size:1rem;">Scripts coming soon — stay tuned!</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXECUTORS -->
+  <section id="executors">
+    <div class="section-label">// Executors</div>
+    <h2>Free Executors</h2>
+    <div class="scripts-grid">
+
+      <div class="script-card" onclick="openModal('Solara', 'https://link-hub.net/4855211/Slqh5PNa2Nnj', 'https://loot-link.com/s?uOJdZbS3')" style="cursor:pointer;">
+        <div class="card-top">
+          <div class="card-icon">🖥️</div>
+          <span class="tag tag-free">PC</span>
+        </div>
+        <h3>Solara</h3>
+        <p>Free and powerful PC executor. Easy to use and regularly updated.</p>
+        <div class="card-footer">
+          <span class="card-copy">▶ DOWNLOAD</span>
+          <span class="pill">Free</span>
+        </div>
+      </div>
+
+      <div class="script-card" onclick="openModal('Xeno', 'https://link-hub.net/4855211/53ETlOLfpD5M', 'https://lootdest.org/s?4oBTi02D')" style="cursor:pointer;">
+        <div class="card-top">
+          <div class="card-icon">🖥️</div>
+          <span class="tag tag-free">PC</span>
+        </div>
+        <h3>Xeno</h3>
+        <p>Lightweight and fast PC executor. Great for beginners.</p>
+        <div class="card-footer">
+          <span class="card-copy">▶ DOWNLOAD</span>
+          <span class="pill">Free</span>
+        </div>
+      </div>
+
+      <div class="script-card" onclick="openModal('Delta', 'https://link-hub.net/4855211/YASY1j9sgvJH', 'https://lootdest.org/s?SE7n40z5')" style="cursor:pointer;">
+        <div class="card-top">
+          <div class="card-icon">📱</div>
+          <span class="tag tag-new">MOBILE</span>
+        </div>
+        <h3>Delta</h3>
+        <p>Best free mobile executor for Android. Simple and effective.</p>
+        <div class="card-footer">
+          <span class="card-copy">▶ DOWNLOAD</span>
+          <span class="pill">Free</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- POPUP MODAL -->
+    <div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:999; align-items:center; justify-content:center;">
+      <div style="background:#13131f; border:1px solid #e05a00; border-radius:8px; padding:36px; max-width:380px; width:90%; text-align:center; position:relative;">
+        <button onclick="closeModal()" style="position:absolute; top:12px; right:16px; background:none; border:none; color:#6b6a8a; font-size:1.2rem; cursor:pointer;">✕</button>
+        <div style="font-size:2rem; margin-bottom:12px;">⬇️</div>
+        <h3 id="modal-title" style="font-family:'Orbitron',monospace; color:#f0eeff; margin-bottom:8px; font-size:1rem;"></h3>
+        <p style="color:#6b6a8a; font-size:0.88rem; margin-bottom:24px;">Choose your download platform:</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a id="lv-btn" href="#" target="_blank" style="display:block; padding:13px; background:#e05a00; color:#fff; border-radius:4px; font-family:'Orbitron',monospace; font-size:0.75rem; letter-spacing:2px; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#ff7a1a'" onmouseout="this.style.background='#e05a00'">🔗 LINKVERTISE</a>
+          <a id="ll-btn" href="#" target="_blank" style="display:block; padding:13px; background:transparent; color:#f0eeff; border:1px solid #1e1e30; border-radius:4px; font-family:'Orbitron',monospace; font-size:0.75rem; letter-spacing:2px; text-decoration:none; transition:border-color 0.2s;" onmouseover="this.style.borderColor='#e05a00'" onmouseout="this.style.borderColor='#1e1e30'">🎁 LOOTLABS</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -427,7 +492,20 @@
   </footer>
 
   <script>
-
+    function openModal(name, lvLink, llLink) {
+      document.getElementById('modal-title').textContent = name + ' — Choose Platform';
+      document.getElementById('lv-btn').href = lvLink;
+      document.getElementById('ll-btn').href = llLink;
+      const modal = document.getElementById('modal');
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+    // Close when clicking outside
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
   </script>
 
 </body>
